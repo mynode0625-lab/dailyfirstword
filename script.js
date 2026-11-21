@@ -1,5 +1,6 @@
 const form = document.getElementById('signup-form');
 const email = document.getElementById('email');
+const agree = document.getElementById('agree');
 const msg = document.getElementById('signup-msg');
 
 form.addEventListener('submit', (e) => {
@@ -9,6 +10,13 @@ form.addEventListener('submit', (e) => {
     msg.textContent = '이메일 주소를 다시 확인해 주세요.';
     msg.className = 'signup-msg error';
     email.focus();
+    return;
+  }
+
+  if (!agree.checked) {
+    msg.textContent = '개인정보 수집에 동의해 주세요.';
+    msg.className = 'signup-msg error';
+    agree.focus();
     return;
   }
 
